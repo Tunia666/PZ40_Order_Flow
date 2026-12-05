@@ -1,0 +1,2 @@
+const log=m=>document.getElementById('log').textContent+=m+'
+'; function step(name,ms,cb){ setTimeout(()=>{ log(name+' готово'); cb(); },ms);} document.getElementById('run').onclick=()=>{ document.getElementById('log').textContent=''; step('Шаг 1',500,()=>step('Шаг 2',500,()=>step('Шаг 3',500,()=>log('Все шаги выполнены')))); };
